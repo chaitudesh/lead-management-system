@@ -88,7 +88,10 @@ export default function Statuses() {
                     <td><span className={`badge ${Number(status.is_active) === 1 ? 'text-bg-success' : 'text-bg-secondary'}`}>{Number(status.is_active) === 1 ? 'Active' : 'Inactive'}</span></td>
                     <td className="text-nowrap">
                       <button className="btn btn-sm btn-outline-secondary me-2" onClick={() => open(status)}>Edit</button>
-                      <button className="btn btn-sm btn-outline-secondary me-2" onClick={() => toggle(status)}>
+                      <button
+                        className={`btn btn-sm me-2 ${Number(status.is_active) === 1 ? 'btn-outline-danger' : 'btn-outline-success'}`}
+                        onClick={() => toggle(status)}
+                      >
                         {Number(status.is_active) === 1 ? 'Deactivate' : 'Activate'}
                       </button>
                       <button className="btn btn-sm btn-outline-danger" onClick={() => remove(status)}>Delete</button>

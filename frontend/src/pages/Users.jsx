@@ -58,7 +58,10 @@ export default function Users() {
               <td>{Number(u.is_active) ? 'Active' : 'Inactive'}</td>
               <td className="text-nowrap">
                 <button className="btn btn-sm btn-outline-secondary me-2" onClick={() => open({ ...u, password: '' })}>Edit</button>
-                <button className="btn btn-sm btn-outline-secondary" onClick={() => save({ ...u, is_active: Number(u.is_active) ? 0 : 1 })}>
+                <button
+                  className={`btn btn-sm ${Number(u.is_active) ? 'btn-outline-danger' : 'btn-outline-success'}`}
+                  onClick={() => save({ ...u, is_active: Number(u.is_active) ? 0 : 1 })}
+                >
                   {Number(u.is_active) ? 'Deactivate' : 'Activate'}
                 </button>
               </td>
